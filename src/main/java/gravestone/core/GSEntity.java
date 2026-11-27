@@ -81,7 +81,7 @@ public class GSEntity {
         }
 
         if (GraveStoneConfig.spawnGhosts) {
-            EntityRegistry.addSpawn(EntityLostSoul.class, 3, 1, 3, EnumCreatureType.monster, BiomeGenBase.jungle, BiomeGenBase.jungleHills);
+            EntityRegistry.addSpawn(EntityLostSoul.class, 3, 1, 3, EnumCreatureType.monster,  BiomeDictionary.getBiomesForType(BiomeDictionary.Type.JUNGLE));
           //  EntityRegistry.addSpawn(EntityVengefulSpirit.class, 3, 1, 3, EnumCreatureType.monster, BiomeGenBase.jungle, BiomeGenBase.jungleHills);
         }
 
