@@ -5,6 +5,7 @@ import gravestone.core.GSItem;
 import gravestone.item.enums.EnumCorpse;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.monster.EntityGiantZombie;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityOcelot;
 import net.minecraft.entity.passive.EntityVillager;
@@ -67,11 +68,16 @@ public abstract class CorpseHelper {
             case CAT:
                 CatCorpseHelper.addInfo(list, nbtTag);
                 break;
+            case GIANT:
+                list.add("I thought these things went extinct?");
+                break;
         }
     }
 
     public static List<ItemStack> getDefaultCorpse(Item item, int corpseType) {
         switch (EnumCorpse.values()[corpseType]) {
+            case GIANT:
+                return GiantCorpseHelper.getDefaultCorpses(item, corpseType);
             case HORSE:
                 return HorseCorpseHelper.getDefaultCorpses(item, corpseType);
             case DOG:
@@ -87,6 +93,9 @@ public abstract class CorpseHelper {
     public static List<ItemStack> getCorpse(Entity entity, EnumCorpse type) {
         NBTTagCompound nbtTag = new NBTTagCompound();
         switch (type) {
+        //    case GIANT:
+            //    GiantCorpseHelper.setNbt((EntityGiantZombie)entity, nbtTag);
+              //  break;
             case VILLAGER:
                 VillagerCorpseHelper.setNbt((EntityVillager) entity, nbtTag);
                 break;
@@ -123,6 +132,9 @@ public abstract class CorpseHelper {
                 case CAT:
                     CatCorpseHelper.spawnCat(world, x, y, z, nbtTag, player);
                     break;
+                case GIANT:
+                    GiantCorpseHelper.spawnGiant(world,x,y,z,nbtTag);
+                    break;
             }
         }
     }
@@ -148,7 +160,9 @@ public abstract class CorpseHelper {
                 return 7;
             case HORSE:
                 return 15;
-            default :
+            case GIANT:
+                return 25;
+            default:
                 return 0;
         }
     }

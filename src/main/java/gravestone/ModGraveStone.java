@@ -42,10 +42,6 @@ public class ModGraveStone {
         GSStructures.preInit();
 
         gravestone.core.GSMessageHandler.init();
-    }
-
-    @Mod.EventHandler
-    public void load(FMLInitializationEvent event) {
         // register death event
         MinecraftForge.EVENT_BUS.register(new GSEventsHandler());
         FMLCommonHandler.instance().bus().register(new GSEventHandlerNetwork());
@@ -77,12 +73,23 @@ public class ModGraveStone {
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new GSGuiHandler());
 
         proxy.registerRenderers();
+
+
+        GSCompatibility.getInstance().checkMods();
+
+
+    }
+
+  /**  @Mod.EventHandler
+    public void load(FMLInitializationEvent event) {
     }
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
-        GSCompatibility.getInstance().checkMods();
+
+
     }
+   **/
 
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {

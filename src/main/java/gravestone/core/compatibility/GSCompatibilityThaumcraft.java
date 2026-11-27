@@ -1,5 +1,6 @@
 package gravestone.core.compatibility;
 
+import cpw.mods.fml.common.Optional;
 import gravestone.block.GraveStoneHelper;
 import gravestone.core.GSBlock;
 import gravestone.core.GSEntity;
@@ -28,6 +29,7 @@ public class GSCompatibilityThaumcraft {
         GSRecipes.addSkullCandleReciepes(ItemApi.getBlock("blockCandle", 0));
     }
 
+   // @Optional.Method(modid = "Thaumcraft")
     public static void addAspects() {
         try {
             ThaumcraftApi.registerObjectTag(new ItemStack(GSBlock.graveStone), new AspectList().add(Aspect.SOUL, 3)

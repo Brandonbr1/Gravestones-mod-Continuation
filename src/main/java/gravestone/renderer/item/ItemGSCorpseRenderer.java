@@ -12,7 +12,10 @@ import net.minecraft.client.model.ModelHorse;
 import net.minecraft.client.model.ModelOcelot;
 import net.minecraft.client.model.ModelVillager;
 import net.minecraft.client.model.ModelWolf;
+import net.minecraft.client.model.ModelZombie;
 import net.minecraft.client.renderer.texture.LayeredTexture;
+import net.minecraft.entity.monster.EntityGiantZombie;
+import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.item.ItemStack;
@@ -35,8 +38,10 @@ public class ItemGSCorpseRenderer implements IItemRenderer {
     private static final ModelWolf dogModel = new ModelWolf();
     private static final ModelOcelot catModel = new ModelOcelot();
     private static final ModelHorse horseModel = new ModelHorse();
+    private static final ModelZombie giantModel = new ModelZombie();
     private static EntityWolf dog;
     private static EntityHorse horse;
+    private static EntityZombie giantZombie;
 
     @Override
     public boolean handleRenderType(ItemStack item, ItemRenderType type) {
@@ -109,6 +114,17 @@ public class ItemGSCorpseRenderer implements IItemRenderer {
                         break;
                 }
                 catModel.render(null, xz, xz, xz, xz, xz, xz);
+                break;
+            case GIANT:
+                float size = 6.0f;
+
+              //  if (giantZombie == null) {
+                //    giantZombie = new EntityZombie(Minecraft.getMinecraft().theWorld);
+               // }
+                Minecraft.getMinecraft().renderEngine.bindTexture(Resources.ZOMBIE);
+                GL11.glScalef(size,size,size);
+                GL11.glTranslatef(0f,-0.6f,0f);
+                giantModel.render(null,xz,xz,xz,xz,xz,xz);
                 break;
             case HORSE:
                 GL11.glTranslatef(0, -0.6F, 0);

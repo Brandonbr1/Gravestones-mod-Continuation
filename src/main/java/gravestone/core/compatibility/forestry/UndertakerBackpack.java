@@ -52,6 +52,12 @@ public class UndertakerBackpack implements IBackpackDefinition {
         return ModGraveStone.proxy.getLocalizedString(backpack.getItem().getUnlocalizedName());
     }
 
+   // @Override
+    public String getName() {
+    //    throw new RuntimeException("Outdated API CALLED");
+        return "";
+    }
+
     @Override
     public int getPrimaryColour() {
         return 1842478;
@@ -75,6 +81,11 @@ public class UndertakerBackpack implements IBackpackDefinition {
         {
             addValidItem(item);
         }
+    }
+
+    public boolean isValidItem(EntityPlayer entityPlayer, ItemStack itemStack) {
+        return allowedBlocks.contains(Block.getBlockFromItem(itemStack.getItem())) ||
+            allowedItems.contains(itemStack.getItem());
     }
 
     @Override

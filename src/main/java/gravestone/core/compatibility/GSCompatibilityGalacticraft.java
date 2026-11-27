@@ -1,5 +1,6 @@
 package gravestone.core.compatibility;
 
+import cpw.mods.fml.common.Optional;
 import gravestone.config.GraveStoneConfig;
 import gravestone.core.logger.GSLogger;
 import micdoodle8.mods.galacticraft.api.inventory.AccessInventoryGC;
@@ -24,6 +25,7 @@ public class GSCompatibilityGalacticraft {
 
     }
 
+  //  @Optional.Method(modid = "GalacticraftCore")
     public static void addItems(List<ItemStack> items, EntityPlayer player) {
         if (isInstalled() && GraveStoneConfig.storeGalacticraftItems) {
             IInventory inventory = AccessInventoryGC.getGCInventoryForPlayer((EntityPlayerMP) player);

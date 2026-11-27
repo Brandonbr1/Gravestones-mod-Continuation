@@ -2,8 +2,11 @@ package gravestone.core;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 import gravestone.config.GraveStoneConfig;
+import gravestone.entity.EntityLostSoul;
+import gravestone.entity.EntityVengefulSpirit;
 import gravestone.entity.monster.*;
 import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
 
 /**
@@ -28,7 +31,7 @@ public class GSEntity {
             return instance;
         }
     }
-    
+
     public static final String ZOMBIE_DOG_NAME = "GSZombieDog";
     public static final String ZOMBIE_CAT_NAME = "GSZombieCat";
     public static final String SKEKETON_DOG_NAME = "GSSkeletonDog";
@@ -36,7 +39,7 @@ public class GSEntity {
     public static final String SKULL_CRAWLER_NAME = "GSSkullCrawler";
     public static final String WITHER_SKULL_CRAWLER_NAME = "GSWitherSkullCrawler";
     public static final String ZOMBIE_SKULL_CRAWLER_NAME = "GSZombieSkullCrawler";
-    
+    public static final String LOST_SOUL_NAME = "GSLostSoul";
     public void getEntity() {
         // zombie dog
         EntityRegistry.registerModEntity(EntityZombieDog.class, ZOMBIE_DOG_NAME, 0, ModInfo.ID, 100, 1, true);
@@ -69,6 +72,20 @@ public class GSEntity {
         EntityRegistry.addSpawn(EntityWitherSkullCrawler.class, 3, 1, 4, EnumCreatureType.monster, BiomeDictionary.getBiomesForType(BiomeDictionary.Type.NETHER));
         // zombie
         EntityRegistry.registerModEntity(EntityZombieSkullCrawler.class, ZOMBIE_SKULL_CRAWLER_NAME, 6, ModInfo.ID, 100, 1, true);
+
+
+
+        if (GraveStoneConfig.addGhosts) {
+            EntityRegistry.registerModEntity(EntityLostSoul.class, LOST_SOUL_NAME, 7, ModInfo.ID, 100,1,true);
+          //  EntityRegistry.registerModEntity(EntityVengefulSpirit.class, LOST_SOUL_NAME, 8, ModInfo.ID, 100,1,true);
+        }
+
+        if (GraveStoneConfig.spawnGhosts) {
+            EntityRegistry.addSpawn(EntityLostSoul.class, 3, 1, 3, EnumCreatureType.monster, BiomeGenBase.jungle, BiomeGenBase.jungleHills);
+          //  EntityRegistry.addSpawn(EntityVengefulSpirit.class, 3, 1, 3, EnumCreatureType.monster, BiomeGenBase.jungle, BiomeGenBase.jungleHills);
+        }
+
+
 
         // ghosts
         // LostSoul

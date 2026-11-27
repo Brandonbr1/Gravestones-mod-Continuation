@@ -81,6 +81,7 @@ item.corpse.villager=Villager Corpse
 item.corpse.horse=Horse Corpse
 item.corpse.dog=Dog Corpse
 item.corpse.cat=Cat Corpse
+item.corpse.giant=Giant Corpse
 item.corpse.entity_name=Name
 item.corpse.villager_type=Profession
 item.corpse.villager_type.farmer=Farmer
@@ -145,14 +146,15 @@ gui.altar.requirements=%d levels required
 
 
 # Entity
-entity.GSZombieDog.name=Zombie Dog
-entity.GSSkeletonDog.name=Skeleton Dog
-entity.GSZombieCat.name=Zombie Cat
-entity.GSSkeletonCat.name=Skeleton Cat
-entity.GSSkullCrawler.name=Skull Crawler
-entity.GSWitherSkullCrawler.name=Wither Skull Crawler
-entity.GSZombieSkullCrawler.name=Zombie Skull Crawler
-entity.GSRaven.name=Raven
+entity.GraveStone.GSZombieDog.name=Zombie Dog
+entity.GraveStone.GSSkeletonDog.name=Skeleton Dog
+entity.GraveStone.GSZombieCat.name=Zombie Cat
+entity.GraveStone.GSSkeletonCat.name=Skeleton Cat
+entity.GraveStone.GSSkullCrawler.name=Skull Crawler
+entity.GraveStone.GSWitherSkullCrawler.name=Wither Skull Crawler
+entity.GraveStone.GSZombieSkullCrawler.name=Zombie Skull Crawler
+entity.GraveStone.GSRaven.name=Raven
+entity.GraveStone.GSLostSoul.name=Lost Soul
 
 
 # Death Messages

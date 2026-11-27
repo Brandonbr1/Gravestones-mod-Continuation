@@ -11,12 +11,14 @@ import gravestone.core.GSItem;
 import gravestone.core.Resources;
 import gravestone.core.event.GSTickEventHandler;
 import gravestone.core.event.GSRenderEventHandler;
+import gravestone.entity.EntityLostSoul;
 import gravestone.entity.monster.*;
 import gravestone.entity.monster.EntitySkullCrawler.SkullCrawlerType;
 import gravestone.gui.GSGuiGrave;
 import gravestone.models.entity.ModelUndeadCat;
 import gravestone.models.entity.ModelUndeadDog;
 import gravestone.renderer.entity.RenderAltar;
+import gravestone.renderer.entity.RenderLostSoul;
 import gravestone.renderer.entity.RenderSkullCrawler;
 import gravestone.renderer.entity.RenderUndeadCat;
 import gravestone.renderer.entity.RenderUndeadDog;
@@ -93,6 +95,9 @@ public class ClientProxy extends CommonProxy {
 
         // zombie cat
         RenderingRegistry.registerEntityRenderingHandler(EntitySkeletonCat.class, new RenderUndeadCat(new ModelUndeadCat(), 0));
+
+        // lost soul mob
+        RenderingRegistry.registerEntityRenderingHandler(EntityLostSoul.class, new RenderLostSoul());
 
         // skull crawler
         RenderingRegistry.registerEntityRenderingHandler(EntitySkullCrawler.class, new RenderSkullCrawler(SkullCrawlerType.skeleton));

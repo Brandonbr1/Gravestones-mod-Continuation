@@ -1,5 +1,11 @@
-// Add any additional repositories for your dependencies here
+// Add any additional repositories for your dependencies here.
 
 repositories {
+
+   /** maven {
+        name = "mavenpatternReleases"
+        url = uri("https://mvn.falsepattern.com/releases")
+    }
+    **/
 
 }

@@ -1,5 +1,6 @@
 package gravestone.core.compatibility.forestry;
 
+import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.common.registry.GameRegistry;
 import forestry.api.core.ForestryAPI;
 import forestry.api.recipes.RecipeManagers;
@@ -50,6 +51,7 @@ public class GSCompatibilityForestry {
         }
     }
 
+    @Optional.Method(modid = "Forestry")
     public static void addBackpack() {
         if (isInstalled && BackpackManager.backpackInterface != null) {
             if (GraveStoneConfig.enableForestryBackpacks) {

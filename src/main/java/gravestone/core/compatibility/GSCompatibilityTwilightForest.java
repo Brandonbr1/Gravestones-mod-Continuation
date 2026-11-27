@@ -1,5 +1,6 @@
 package gravestone.core.compatibility;
 
+import cpw.mods.fml.common.Optional;
 import gravestone.config.GraveStoneConfig;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -25,6 +26,7 @@ public class GSCompatibilityTwilightForest {
      * Twilight Forest checks the players inventory on death, so we can't wipe it all.
      * Only vanilla items will be supported otherwise some changes required.
      */
+   // @Optional.Method(modid = "TwilightForest")
     public static boolean handleCharmsOfKeeping(List<ItemStack> items, EntityPlayer player) {
         if (isInstalled() && GraveStoneConfig.enableTwilightForestKeeping) {
             int[] keepingData = checkForCharmOfKeeping(player);

@@ -97,6 +97,11 @@ public class GraveStoneConfig {
     public static boolean spawnSkeletonCats;
     public static boolean spawnSkullCrawlersAtMobsDeath;
     public static boolean spawnSkullCrawlersAtBoneBlockDestruction;
+
+    public static boolean addGhosts;
+    public static boolean spawnGhosts;
+
+
     // sword grave
     public static boolean generateSwordGraves;
     // spawn chance
@@ -273,6 +278,10 @@ public class GraveStoneConfig {
         spawnZombieCats = config.get(Configuration.CATEGORY_GENERAL, "SpawnZombieCats", true).getBoolean(true);
         spawnSkeletonDogs = config.get(Configuration.CATEGORY_GENERAL, "SpawnSkeletonDogs", true).getBoolean(true);
         spawnSkeletonCats = config.get(Configuration.CATEGORY_GENERAL, "SpawnSkeletonCats", true).getBoolean(true);
+
+        addGhosts  = config.get(Configuration.CATEGORY_GENERAL, "Add Lost Soul and Vengeful Spirit", true).getBoolean(true);
+        spawnGhosts = config.get(Configuration.CATEGORY_GENERAL, "Spawn Lost Soul and Vengeful Spirit", true).getBoolean(true);
+
 
         spawnSkullCrawlersAtMobsDeath = config.get(Configuration.CATEGORY_GENERAL, "SpawnSkullCrawlersAtMobsDeath", true).getBoolean(true);
         spawnSkullCrawlersAtBoneBlockDestruction = config.get(Configuration.CATEGORY_GENERAL, "SpawnSkullCrawlersOnBoneBlockDestruction", true).getBoolean(true);

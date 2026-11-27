@@ -1,5 +1,6 @@
 package gravestone.core.compatibility;
 
+import cpw.mods.fml.common.Optional;
 import gravestone.config.GraveStoneConfig;
 import mariculture.api.core.MaricultureHandlers;
 import net.minecraft.entity.player.EntityPlayer;
@@ -20,6 +21,7 @@ public class GSCompatibilityMariculture {
     private GSCompatibilityMariculture() {
     }
 
+  //  @Optional.Method(modid = "Mariculture")
     public static void addItems(List<ItemStack> items, EntityPlayer player) {
         if (isLoaded() && GraveStoneConfig.storeMaricultureItems) {
             if (MaricultureHandlers.mirror != null) {

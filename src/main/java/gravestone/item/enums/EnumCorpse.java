@@ -13,6 +13,7 @@ public enum EnumCorpse implements IBlockEnum {
     VILLAGER("item.corpse.villager"),
     DOG("item.corpse.dog"),
     CAT("item.corpse.cat"),
+    GIANT("item.corpse.giant"),
     HORSE("item.corpse.horse");
     private String name;
 

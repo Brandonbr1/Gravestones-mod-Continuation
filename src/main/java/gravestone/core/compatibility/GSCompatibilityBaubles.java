@@ -1,6 +1,7 @@
 package gravestone.core.compatibility;
 
 import baubles.api.BaublesApi;
+import cpw.mods.fml.common.Optional;
 import gravestone.config.GraveStoneConfig;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;

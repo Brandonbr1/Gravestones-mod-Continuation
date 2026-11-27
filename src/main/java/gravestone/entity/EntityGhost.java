@@ -4,6 +4,7 @@ package gravestone.entity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityFlying;
 import net.minecraft.entity.EnumCreatureAttribute;
+import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.potion.Potion;
 import net.minecraft.util.DamageSource;
@@ -18,19 +19,11 @@ import java.util.Random;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class EntityGhost extends EntityFlying implements IMob {
-    
+public class EntityGhost extends EntityMob {
+
     public EntityGhost(World world) {
         super(world);
     }
-
-    /**
-     * Returns the texture's file path as a String.
-     */
-    /*@SideOnly(Side.CLIENT)
-    public ResourceLocation getTexture() {
-        return texture;
-    }*/
 
     /**
      * Determines if an entity can be despawned, used on idle far away entities
@@ -47,7 +40,7 @@ public class EntityGhost extends EntityFlying implements IMob {
     public boolean isAIEnabled() {
         return true;
     }
-    
+
     @Override
     public boolean attackEntityAsMob(Entity entity) {
         return entity.attackEntityFrom(DamageSource.causeMobDamage(this), 3);
@@ -73,7 +66,7 @@ public class EntityGhost extends EntityFlying implements IMob {
         if (this.worldObj.isDaytime() && !this.worldObj.isRemote) {
             float f = this.getBrightness(1.0F);
 
-            if (f > 0.5F && this.rand.nextFloat() * 30.0F < (f - 0.4F) * 2.0F && 
+            if (f > 0.5F && this.rand.nextFloat() * 30.0F < (f - 0.4F) * 2.0F &&
                     this.worldObj.canBlockSeeTheSky(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posY), MathHelper.floor_double(this.posZ))) {
                 this.setFire(8);
             }
@@ -104,4 +97,26 @@ public class EntityGhost extends EntityFlying implements IMob {
                 return Potion.moveSlowdown.getId();
         }
     }
+
+
+    /**
+     * Called when the mob is falling. Calculates and applies fall damage.
+     */
+    protected void fall(float distance) {}
+
+    /**
+     * Takes in the distance the entity has fallen this tick and whether its on the ground to update the fall distance
+     * and deal fall damage if landing on the ground.  Args: distanceFallenThisTick, onGround
+     */
+    protected void updateFallState(double distanceFallenThisTick, boolean isOnGround) {}
+
+    /**
+     * returns true if this entity is by a ladder, false otherwise
+     */
+    public boolean isOnLadder()
+    {
+        return false;
+    }
+
+
 }

@@ -1,5 +1,6 @@
 package gravestone.core.compatibility;
 
+import cpw.mods.fml.common.Optional;
 import gravestone.config.GraveStoneConfig;
 import gravestone.core.logger.GSLogger;
 import net.minecraft.entity.player.EntityPlayer;
@@ -25,6 +26,7 @@ public class GSCompatibilityTinkerConstruct {
     private GSCompatibilityTinkerConstruct() {
     }
 
+   // @Optional.Method(modid = "TConstruct")
     public static void addItems(List<ItemStack> items, EntityPlayer player) {
         if (isLoaded() && GraveStoneConfig.storeTinkerConstructItems) {
             IPlayerExtendedInventoryWrapper inventoryWrapper = TConstructAPI.getInventoryWrapper(player);

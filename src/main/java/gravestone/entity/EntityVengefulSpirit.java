@@ -5,6 +5,8 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.EntityAIAttackOnCollide;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
@@ -18,14 +20,14 @@ import java.util.Random;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 public class EntityVengefulSpirit extends EntityGhost {
-    
+
     public EntityVengefulSpirit(World world) {
         super(world);
-        
-        //this.tasks.addTask(2, new EntityAIAttackOnCollide(this, EntityPlayer.class, 1.0D, false));
+
+     //   this.tasks.addTask(2, new EntityAIAttackOnCollide(this, EntityPlayer.class, 1.0D, false));
     }
-    
-    
+
+
 
     @Override
     public boolean attackEntityAsMob(Entity entity) {
@@ -35,14 +37,14 @@ public class EntityVengefulSpirit extends EntityGhost {
         if (entity instanceof EntityLivingBase) {
             f += EnchantmentHelper.getEnchantmentModifierLiving(this, (EntityLivingBase) entity);
             i += EnchantmentHelper.getKnockbackModifier(this, (EntityLivingBase) entity);
-            
+
             ((EntityLivingBase) entity).addPotionEffect(new PotionEffect(getPotionId(entity.worldObj.rand), 7));
             ((EntityLivingBase) entity).addPotionEffect(new PotionEffect(getAdditionalPotionId(entity.worldObj.rand), 3));
         }
 
         return true;
     }
-    
+
     /**
      * Get random potion id
      */

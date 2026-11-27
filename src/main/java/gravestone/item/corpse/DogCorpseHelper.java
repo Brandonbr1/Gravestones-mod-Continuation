@@ -8,8 +8,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
-import sophisticated_wolves.api.ISophisticatedWolf;
-import sophisticated_wolves.api.SophisticatedWolvesAPI;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,16 +41,18 @@ public class DogCorpseHelper extends CorpseHelper {
         setName(dog, nbt);
         nbt.setByte("Collar", (byte) dog.getCollarColor());
 
-        if (GSCompatibilitySophisticatedWolves.isInstalled() && dog instanceof ISophisticatedWolf) {
-            nbt.setInteger("Species", ((ISophisticatedWolf) dog).getSpecies());
+        if (GSCompatibilitySophisticatedWolves.wolfCheck(dog)) {
+            GSCompatibilitySophisticatedWolves.wolf2(dog, nbt);
+          //  nbt.setInteger("Species", ((ISophisticatedWolf) dog).getSpecies());
         }
     }
 
     public static void spawnDog(World world, int x, int y, int z, NBTTagCompound nbtTag, EntityPlayer player) {
         EntityWolf wolf;
         if (GSCompatibilitySophisticatedWolves.isInstalled() && nbtTag.hasKey("Species")) {
-            wolf = SophisticatedWolvesAPI.getSophisticatedWolf(world);
-            ((ISophisticatedWolf) wolf).updateSpecies(nbtTag.getInteger("Species"));
+            wolf = GSCompatibilitySophisticatedWolves.wolf(nbtTag, world);
+          //  wolf = SophisticatedWolvesAPI.getSophisticatedWolf(world);
+          //  ((ISophisticatedWolf) wolf).updateSpecies(nbtTag.getInteger("Species"));
         } else {
             wolf = new EntityWolf(world);
         }

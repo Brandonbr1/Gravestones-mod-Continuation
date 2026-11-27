@@ -1,5 +1,6 @@
 package gravestone.core.compatibility;
 
+import cpw.mods.fml.common.Optional;
 import gravestone.config.GraveStoneConfig;
 import hunternif.mc.atlas.api.AtlasAPI;
 import hunternif.mc.atlas.api.MarkerAPI;
